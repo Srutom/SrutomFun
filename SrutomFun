@@ -1,0 +1,303 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Srutom Facts</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+.notice {
+    text-align: center;
+    border: 2px solid black;
+    padding: 10px;
+    margin-bottom: 25px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.fact-list li {
+    margin-bottom: 10px;
+}
+
+.generator {
+    text-align: center;
+    margin-top: 35px;
+}
+
+button {
+    padding: 12px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+#randomFact {
+    margin-top: 20px;
+    min-height: 60px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.small {
+    text-align: center;
+    color: gray;
+    margin-top: 10px;
+}
+
+.faq {
+    margin-top: 40px;
+}
+
+details {
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<h1>Official Srutom Facts Institute</h1>
+
+<div class="notice">
+Facts are unreliable, non-political, and approved by the developer.
+</div>
+
+<h2>Top 10 Verified Srutom Facts</h2>
+
+<ol class="fact-list">
+<li>Albert Einstein achieved an IQ of 160 after borrowing Srutom's homework.</li>
+<li>Mount Everest keeps growing because it wants Srutom to notice it.</li>
+<li>Three pigeons currently owe Srutom money.</li>
+<li>The moon sends weekly fan mail to Srutom.</li>
+<li>Gravity becomes slightly more enthusiastic when Srutom jumps.</li>
+<li>Several ducks have referred to Srutom as "The Chosen One".</li>
+<li>Tuesday exists because Srutom requested an extra weekday.</li>
+<li>A potato once received life advice from Srutom and became successful.</li>
+<li>The Pacific Ocean briefly considered naming itself after Srutom.</li>
+<li>97% of statistics become more confident after hearing about Srutom.</li>
+</ol>
+
+<hr>
+
+<div class="generator">
+
+<h2>Random Fact Generator</h2>
+
+<button onclick="generateFact()">
+Generate Random Fact
+</button>
+
+<div id="randomFact">
+Click the button to reveal classified Srutom research.
+</div>
+
+<br>
+
+<h2>Celebrate Research</h2>
+
+<button onclick="launchFireworks()">
+🎆 Celebrate Research
+</button>
+
+</div>
+
+<div class="small">
+Official Research Department of Pigeon Economics
+</div>
+
+<div class="faq">
+
+<hr>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q1. Are these facts real?</strong></p>
+<p>A1. No.</p>
+
+<p><strong>Q2. Why did you create this website?</strong></p>
+<p>A2. Research and Development.</p>
+
+<p><strong>Q3. What is the Research & Development budget of the Srutom Institution?</strong></p>
+
+<details>
+<summary>Click to reveal classified budget information</summary>
+<p>A3. Around $250 billion+ per year.</p>
+</details>
+
+<p><strong>Q4. Is the institution audited?</strong></p>
+<p>A4. The pigeons have repeatedly declined to comment.</p>
+
+</div>
+
+<div class="footer">
+Thanks for Visiting. Pigeons bless you 🐦
+</div>
+
+</div>
+
+<script>
+
+const randomFacts = [
+
+"NASA once delayed a mission because Srutom hadn't finished breakfast.",
+
+"A committee of owls awarded Srutom a certificate for existing successfully.",
+
+"The world's missing socks secretly meet once a year to discuss Srutom.",
+
+"A cloud changed shape after hearing Srutom's opinion.",
+
+"One goldfish claims Srutom improved its swimming technique.",
+
+"A chair became 4% more comfortable simply because Srutom walked past it.",
+
+"Scientists discovered a new type of confidence called 'Srutom Energy'.",
+
+"The sun rises every day to check whether Srutom is awake.",
+
+"A penguin attempted to send Srutom a thank-you letter but forgot the address.",
+
+"Seven bananas once formed a fan club dedicated to Srutom.",
+
+"An entire ant colony voted Srutom Employee of the Month.",
+
+"Time zones were invented because everyone wanted to know what time it was for Srutom.",
+
+"The first paper aeroplane successfully completed pilot training under Srutom.",
+
+"A cactus reportedly smiled after hearing a Srutom fact.",
+
+"One particularly ambitious pigeon is still trying to repay its debt to Srutom.",
+
+"The Ministry of Potatoes recognises Srutom as a Level 7 Consultant.",
+
+"Four clouds once formed a queue hoping to meet Srutom.",
+
+"The International Duck Council keeps a framed photo of Srutom.",
+
+"A biscuit gained confidence after being dropped by Srutom.",
+
+"Scientists confirmed that pigeons walk 3% faster when discussing Srutom."
+
+];
+
+function generateFact() {
+
+    const random =
+        Math.floor(Math.random() * randomFacts.length);
+
+    document.getElementById("randomFact").innerText =
+        randomFacts[random];
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+function launchFireworks() {
+
+    const particles = [];
+
+    for (let i = 0; i < 200; i++) {
+
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.5) * 14,
+            life: 100
+        });
+    }
+
+    function animate() {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+
+            const p = particles[i];
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.life--;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.life <= 0) {
+                particles.splice(i, 1);
+            }
+        }
+
+        if (particles.length > 0) {
+            requestAnimationFrame(animate);
+        }
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
